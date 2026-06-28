@@ -34,17 +34,18 @@ export default function App() {
   };
 
   const loadTasks = useCallback(async (status) => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await fetchTasks(status);
-      setTasks(data);
-    } catch (err) {
-      setError('Could not load tasks. Is the backend server running?');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  setLoading(true);
+  setError('');
+  try {
+    const data = await fetchTasks(status);
+    setTasks(Array.isArray(data) ? data : []);
+  } catch (err) {
+    setTasks([]);
+    setError('Could not load tasks. Is the backend server running?');
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   useEffect(() => {
     loadTasks(filter);
